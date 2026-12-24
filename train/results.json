@@ -1,0 +1,28 @@
+{
+ "held_out_photos": 45,
+ "patches": 540,
+ "mse": {
+  "network": 0.0609,
+  "diffusion": 0.0707,
+  "flat": 0.1093
+ },
+ "less_error_than_diffusion": [
+  0.139,
+  0.084,
+  0.198
+ ],
+ "patches_better_than_diffusion": 0.513,
+ "less_error_than_flat": [
+  0.443,
+  0.392,
+  0.496
+ ],
+ "patches_better_than_flat": 0.874,
+ "doubt_vs_real_error_rank_corr": 0.882,
+ "real_error_by_doubt_quarter": [
+  0.073,
+  0.176,
+  0.257,
+  0.349
+ ]
+}

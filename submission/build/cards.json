@@ -1,0 +1,12 @@
+{
+ "how": [
+  "Learned from 193 public-domain photos. Never saw a test picture.",
+  "14% less error than spreading the greys inward, on 540 unseen patches. Fails on checkerboards.",
+  "Runs in your browser. Nothing is sent."
+ ],
+ "end": [
+  "A comparison, not a model of the brain. Not an eye test.",
+  "Made with Claude Code. Synthetic voice.",
+  "aayush10shah-tech.github.io/blind-guess"
+ ]
+}

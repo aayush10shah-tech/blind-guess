@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Guess</title>
+<meta name="description" content="Find the blind spot in your own eye, then compare what your brain paints there with what a small neural network paints in the same hole.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 8h6M4 5v6' stroke='%23111' stroke-width='2'/><circle cx='12' cy='8' r='3' fill='%23c8102e'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="page">
+  <section id="intro">
+    <h1>Blind Guess</h1>
+    <p class="lead">Each of your eyes has a hole in its view. You never notice, because your brain paints over it. Find yours, then see what a neural network paints in the same hole.</p>
+    <div class="how">
+      <fieldset>
+        <legend>Which eye will you test?</legend>
+        <label><input type="radio" name="eye" value="right" checked> Right eye (cover the left)</label>
+        <label><input type="radio" name="eye" value="left"> Left eye (cover the right)</label>
+      </fieldset>
+      <p>Sit about 50 cm (20 in) from the screen. Cover one eye, look only at the cross, and keep your head still. It takes about three minutes.</p>
+      <p class="phone">On a phone, turn it sideways and hold it about 25 cm (10 in) away.</p>
+      <p class="acts"><button id="start" class="main">Find my blind spot</button> <button id="average">Skip, use an average eye</button></p>
+      <p id="status" role="status">Loading the network…</p>
+    </div>
+  </section>
+
+  <section id="reveal" hidden>
+    <p id="count" class="small"></p>
+    <h2 id="pic-name"></h2>
+    <div class="panels">
+      <figure><canvas id="c-real" width="256" height="256" role="img"></canvas><figcaption><b>On the screen</b><span id="t-real"></span></figcaption></figure>
+      <figure><canvas id="c-net" width="256" height="256" role="img"></canvas><figcaption><b>What the network painted</b><span id="t-net"></span></figcaption></figure>
+      <figure><canvas id="c-doubt" width="256" height="256" role="img"></canvas><figcaption><b>Where the network was unsure</b><span id="t-doubt"></span></figcaption></figure>
+    </div>
+    <p id="verdict"></p>
+    <p class="acts"><button id="next" class="main">Next picture</button></p>
+  </section>
+
+  <section id="end" hidden>
+    <h2>You and the network</h2>
+    <table><thead><tr><th scope="col">Picture</th><th scope="col">You saw</th><th scope="col">The network painted</th></tr></thead><tbody id="rows"></tbody></table>
+    <p id="tally"></p>
+    <h3>Why a hole you can’t see matters</h3>
+    <p>Glaucoma makes new holes, and they are filled in the same quiet way. In one study of 50 people with vision loss from glaucoma, nobody picked the picture with black patches as what they saw, and 13 had not noticed any loss at all <a href="https://doi.org/10.1016/j.ophtha.2012.11.043">(Crabb et al., 2013)</a>. About half of people with glaucoma don’t know they have it. An eye doctor can find it with <a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/glaucoma">a dilated eye exam</a>. This page can’t: the spot you found here is one every healthy eye has.</p>
+    <p class="acts"><button id="again" class="main">Start again</button></p>
+  </section>
+
+  <section id="about">
+    <h3>What the two have in common, and what they don’t</h3>
+    <p>Where the optic nerve leaves the eye there are no light sensors. The brain’s first visual area still responds there as if the picture went on: in monkeys, some of its cells jump in activity when a bar reaches both sides of the blind spot, which is when people see one whole bar <a href="https://doi.org/10.1152/jn.00811.2004">(Matsumoto &amp; Komatsu, 2005)</a>. People even trust the filled-in patch more than a real one <a href="https://doi.org/10.7554/eLife.21761">(Ehinger et al., 2017)</a>.</p>
+    <p>One idea is that the brain is always predicting its input from what it has learned about the world <a href="https://doi.org/10.1038/4580">(Rao &amp; Ballard, 1999)</a>. The network here learned only that: guess the hidden part of ordinary photographs. It never saw a stripe test or a bar test.</p>
+    <p id="score"></p>
+    <p>It is a comparison, not a model of the brain. The network sees a small grey square, and has no eyes, no movement and no second look. Nothing you do here is sent anywhere.</p>
+    <p class="small">Made by Aayush Shah with the assistance of Claude Code. <a href="https://github.com/aayush10shah-tech/blind-guess">Code, training script and photo credits</a></p>
+  </section>
+</main>
+
+<div id="stage" hidden>
+  <canvas id="field" aria-label="Test area. Look at the cross."></canvas>
+  <div id="bar"><p id="say" role="status"></p><div id="choices"></div><button id="quit">Stop</button></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

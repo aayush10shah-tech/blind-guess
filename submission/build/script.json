@@ -1,0 +1,134 @@
+[
+ {
+  "scene": "title",
+  "pre": 0.6,
+  "lines": [
+   [
+    "This is Blind Guess, by Aayush Shah.",
+    0.7
+   ]
+  ]
+ },
+ {
+  "scene": "try",
+  "pre": 0.3,
+  "lines": [
+   [
+    "Try this now. Make the video full screen, cover your left eye, and look only at the cross.",
+    0.5
+   ],
+   [
+    "Slowly move closer. At some point, the red dot disappears.",
+    4.5
+   ],
+   [
+    "That's your blind spot. Your brain filled it with white, and never told you.",
+    0.8
+   ]
+  ]
+ },
+ {
+  "scene": "find",
+  "pre": 0.3,
+  "lines": [
+   [
+    "Blind Guess measures yours. A dot slides away from the cross. You press when it vanishes, and again when it comes back.",
+    0.7
+   ],
+   [
+    "Then the same, from top to bottom. In this recording, a script does the pressing.",
+    9.5
+   ]
+  ]
+ },
+ {
+  "scene": "stripes",
+  "pre": 0.3,
+  "lines": [
+   [
+    "Now six pictures go across that spot. First, stripes, with a red dot in the middle. If it's in your blind spot, the stripes usually look whole.",
+    0.5
+   ],
+   [
+    "The network had the same gap to fill. It painted stripes too.",
+    0.5
+   ],
+   [
+    "It also says how unsure it was. Darker blue means less sure.",
+    0.7
+   ]
+  ]
+ },
+ {
+  "scene": "bar",
+  "pre": 0.2,
+  "lines": [
+   [
+    "Next, a bar that comes out on both sides.",
+    0.8
+   ],
+   [
+    "The network joins it up.",
+    0.8
+   ],
+   [
+    "But when the bar enters from one side only, it lets it fade out. In a study from 2005, people didn't extend that bar either.",
+    0.9
+   ]
+  ]
+ },
+ {
+  "scene": "secret",
+  "pre": 3.6,
+  "lines": [
+   [
+    "The last picture hides a diamond in the spot.",
+    0.3
+   ],
+   [
+    "The network can't know about it. If your blind spot is in place, neither can you.",
+    0.6
+   ],
+   [
+    "That's why this matters. Glaucoma makes new gaps, and they can go unnoticed too. About half of people who have it don't know. A dilated eye exam can find it. This page can't.",
+    0.9
+   ]
+  ]
+ },
+ {
+  "scene": "how",
+  "pre": 0.3,
+  "lines": [
+   [
+    "The network learned from 193 public photos, and never saw a stripe or bar test.",
+    0.4
+   ],
+   [
+    "On photos it hadn't seen, its error was 14% lower than letting the nearby greys spread in. It still fails on a checkerboard.",
+    0.4
+   ],
+   [
+    "It runs in your browser, and nothing is sent anywhere.",
+    0.8
+   ]
+  ]
+ },
+ {
+  "scene": "end",
+  "pre": 0.3,
+  "lines": [
+   [
+    "It's a comparison, not a model of the brain.",
+    0.4
+   ],
+   [
+    "This was made with Claude Code, and this voice is synthetic.",
+    0.4
+   ],
+   [
+    "Find your own blind spot at the link below.",
+    1.2
+   ]
+  ]
+ }
+]
