@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 const base = process.env.BASE ?? 'http://localhost:8766/';
 const tl = JSON.parse(readFileSync('work/timeline.json', 'utf8'));
 const S = Object.fromEntries(tl.scenes.map((s) => [s.scene, s]));
+const cards = JSON.parse(readFileSync('cards.json', 'utf8'));
 const W = 1280, H = 720, DPR = 1.5;
 rmSync('work/frames', { recursive: true, force: true });
 mkdirSync('work/frames', { recursive: true }); mkdirSync('../screenshots', { recursive: true });
@@ -23,6 +24,7 @@ await p.goto(base); await p.waitForFunction(() => document.getElementById('statu
 await p.addStyleTag({ content: `
   main { padding-top: 34px !important; padding-bottom: 150px !important; }
   #bar { padding-bottom: 96px !important; }
+  #reveal .acts { visibility: hidden; }
   #cap { position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translateX(-50%); width: max-content; max-width: 1060px; background: #111; color: #fff; font: 600 23px/1.35 Atkinson, sans-serif; padding: 8px 20px; text-align: center; text-wrap: balance; }
   #cap:empty { display: none; }
   #card { position: fixed; inset: 0; z-index: 20; background: #fff; color: #111; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 40px 90px 110px; }
@@ -66,6 +68,9 @@ await p.evaluate((list) => {
 await at(S.try.start);
 await card('<svg viewBox="0 0 1100 480" style="width:100%"><path d="M178 240h44M200 218v44" stroke="#111" stroke-width="6"/><circle cx="800" cy="246" r="34" fill="#c8102e"/></svg>');
 
+await at(S.problem.start); await card(rows(cards.problem));
+for (let i = 0; i < 2; i++) { await at(line('problem', i)); await on(i); }
+
 await at(S.find.start); await drop(); await shot('00-title');
 await at(line('find', 0) + 1.2); await click('#start');
 await at(line('find', 0) + 2.6); await answer(0);                       // the dot starts sliding, 55 px a second from 120
@@ -89,9 +94,11 @@ await at(line('secret', 1)); await answer(0); await p.waitForTimeout(250); await
 await at(line('secret', 2)); await click('#next'); await p.waitForTimeout(250); await shot('06-results');
 await p.evaluate(() => document.querySelector('#end h3').scrollIntoView({ behavior: 'smooth' }));
 
-await at(S.how.start); await card(rows(JSON.parse(readFileSync('cards.json', 'utf8')).how));
+await at(S.how.start); await card(rows(cards.how));
 for (let i = 0; i < 3; i++) { await at(line('how', i)); await on(i); }
-await at(S.end.start); await card(rows(JSON.parse(readFileSync('cards.json', 'utf8')).end));
+await at(S.impact.start); await card(rows(cards.impact));
+for (let i = 0; i < 2; i++) { await at(line('impact', i)); await on(i); }
+await at(S.end.start); await card(rows(cards.end));
 for (let i = 0; i < 3; i++) { await at(line('end', i)); await on(i); }
 await at(tl.duration + 0.6); await cdp.send('Page.stopScreencast');
 
@@ -100,4 +107,5 @@ let list = '';
 keep.forEach(([t, file], i) => { const a = i ? Math.max(t, wall0) : wall0, z = i + 1 < keep.length ? keep[i + 1][0] : end; if (z > a) list += `file '${file}'\nduration ${(z - a).toFixed(4)}\n`; });
 writeFileSync('work/frames.txt', list + `file '${keep.at(-1)[1]}'\n`);
 console.log('frames', frames.length, 'kept', keep.length);
+if (end - keep.at(-1)[0] > 4) { console.error('The picture froze', (end - keep.at(-1)[0]).toFixed(1), 's before the end. Record again.'); process.exit(1); }
 await b.close();

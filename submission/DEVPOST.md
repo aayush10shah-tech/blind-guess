@@ -6,6 +6,7 @@ Track: AI for People (Health, Science & Accessibility). First drafted for the Ne
 **Tagline:** Find the blind spot in your own eye, then see what a neural network paints in the same hole.
 **Built with:** javascript, python, pytorch, html5, css3, canvas, github-pages
 **Links:** https://aayush10shah-tech.github.io/blind-guess/ and https://github.com/aayush10shah-tech/blind-guess
+**Video:** https://youtu.be/8JZr4GiWt6Q
 
 **Track: AI for People (Health, Science & Accessibility)**
 

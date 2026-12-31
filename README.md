@@ -2,7 +2,8 @@
 
 Find the blind spot in your own eye, then see what a small neural network paints in the same hole.
 
-**Try it:** https://aayush10shah-tech.github.io/blind-guess/ (best on a laptop, about three minutes)
+**Try it:** https://aayush10shah-tech.github.io/blind-guess/ (best on a laptop, about three minutes)  
+**Watch the demo (2:32):** https://youtu.be/8JZr4GiWt6Q
 
 Each eye has a patch with no light sensors, where the optic nerve leaves. You don't notice it because your brain fills it in. Blind Guess finds that patch with a sliding dot, puts six pictures across it, and asks what you see there. Then it shows what the network guessed for the same missing piece, and how unsure it was.
 

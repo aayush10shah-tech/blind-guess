@@ -8,5 +8,13 @@
   "A comparison, not a model of the brain. Not an eye test.",
   "Made with Claude Code. Synthetic voice.",
   "aayush10shah-tech.github.io/blind-guess"
+ ],
+ "problem": [
+  "Gaps in vision can hide. About half of people with glaucoma don't know they have it.",
+  "Blind Guess: feel it with your own eye, then watch a neural network fill the same gap."
+ ],
+ "impact": [
+  "Your brain and an AI, side by side on the same picture.",
+  "For classrooms, and for anyone putting off an eye exam."
  ]
 }

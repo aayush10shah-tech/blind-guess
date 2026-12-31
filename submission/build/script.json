@@ -28,6 +28,20 @@
   ]
  },
  {
+  "scene": "problem",
+  "pre": 0.3,
+  "lines": [
+   [
+    "Here's the problem. Gaps in your vision can hide. About half of people with glaucoma, which damages sight, don't know they have it.",
+    0.5
+   ],
+   [
+    "Blind Guess lets you feel how that happens, with your own eye. Then it shows a neural network filling the same gap.",
+    0.8
+   ]
+  ]
+ },
+ {
   "scene": "find",
   "pre": 0.3,
   "lines": [
@@ -90,7 +104,7 @@
     0.6
    ],
    [
-    "That's why this matters. Glaucoma makes new gaps, and they can go unnoticed too. About half of people who have it don't know. A dilated eye exam can find it. This page can't.",
+    "Glaucoma's gaps can go unnoticed too. A dilated eye exam can find them. This page can't.",
     0.9
    ]
   ]
@@ -109,6 +123,20 @@
    ],
    [
     "It runs in your browser, and nothing is sent anywhere.",
+    0.8
+   ]
+  ]
+ },
+ {
+  "scene": "impact",
+  "pre": 0.3,
+  "lines": [
+   [
+    "What makes it different is the side by side. Your brain and an AI answer the same picture.",
+    0.4
+   ],
+   [
+    "A teacher could use it in class. And feeling your own brain hide a gap is a good reason to get your eyes checked.",
     0.8
    ]
   ]
